@@ -197,6 +197,25 @@ JA = {
  'quiz': '▶ 向いている副業を しらべる（10問）',
  'visits': '今日 <b class="vt">―</b>人 ・ 12月12日からの合計 <b class="va">―</b>人',
 }
+# three checks after talking with AI (top page)
+CHECKS3 = {
+ 'ja': '<h2 id="checks3-h">AIと話したあとの3つのチェック</h2><ul><li>出典と日付を見て、公式ページで内容を確かめましょう。</li><li>注意点も聞きましょう。「必ず稼げる」は疑い、お金や契約のことは急いで決めないでください。</li><li>今日できる小さな一歩を1つ選び、いつやるか決めましょう。</li></ul>',
+ 'en': '<h2 id="checks3-h">Three checks after talking with AI</h2><ul><li>Check the sources and dates, and confirm the information on official pages.</li><li>Ask about the risks too. Be wary of any promise of guaranteed earnings, and take your time with money or contract decisions.</li><li>Choose one small step you can take today and decide when to do it.</li></ul>',
+ 'es': '<h2 id="checks3-h">Tres comprobaciones después de hablar con la IA</h2><ul><li>Revisa las fuentes y las fechas, y confirma la información en páginas oficiales.</li><li>Pregunta también por los riesgos. Desconfía de las promesas de ganancias garantizadas y no decidas con prisa sobre dinero o contratos.</li><li>Elige un pequeño paso que puedas dar hoy y decide cuándo hacerlo.</li></ul>',
+ 'fr': '<h2 id="checks3-h">Trois vérifications après avoir parlé avec l’IA</h2><ul><li>Vérifiez les sources et les dates, puis confirmez les informations sur des pages officielles.</li><li>Demandez aussi quels sont les risques. Méfiez-vous des promesses de gains garantis et ne décidez pas à la hâte pour l’argent ou un contrat.</li><li>Choisissez une petite action à faire aujourd’hui et décidez quand la réaliser.</li></ul>',
+ 'hi': '<h2 id="checks3-h">AI से बात करने के बाद 3 जाँच</h2><ul><li>स्रोत और तारीख देखें और आधिकारिक वेबसाइट पर जानकारी की पुष्टि करें।</li><li>जोखिमों के बारे में भी पूछें। पक्की कमाई के वादों पर भरोसा करने में सावधानी रखें और पैसे या अनुबंध के फैसले जल्दबाज़ी में न लें।</li><li>आज के लिए एक छोटा काम चुनें और तय करें कि उसे कब करना है।</li></ul>',
+ 'ko': '<h2 id="checks3-h">AI와 대화한 뒤 3가지 점검</h2><ul><li>출처와 날짜를 살펴보고 공식 페이지에서 내용을 확인하세요.</li><li>주의할 점도 물어보세요. 반드시 돈을 벌 수 있다는 말은 의심하고, 돈이나 계약에 관한 결정은 서두르지 마세요.</li><li>오늘 할 수 있는 작은 행동을 하나 고르고 언제 할지 정하세요.</li></ul>',
+ 'pt': '<h2 id="checks3-h">Três verificações depois de falar com a IA</h2><ul><li>Confira as fontes e as datas e confirme as informações em páginas oficiais.</li><li>Pergunte também sobre os riscos. Desconfie de promessas de ganhos garantidos e não decida com pressa sobre dinheiro ou contratos.</li><li>Escolha uma pequena ação que possa fazer hoje e decida quando realizá-la.</li></ul>',
+ 'zh': '<h2 id="checks3-h">与AI交流后的3项检查</h2><ul><li>查看来源和日期，并在官方网站上核实内容。</li><li>也问问需要注意什么。对“保证赚钱”的说法保持怀疑，涉及金钱或合同时不要急着做决定。</li><li>选一件今天能做的小事，并定好什么时候做。</li></ul>',
+}
+# 絞り込み: 移したページの入口は7言語でも外す
+_keep = [k for k, v in enumerate(JA['others']) if k <= 5 or f'>{v}</a>' in ja]
+for _t in [JA] + list(T.values()):
+    _t['others'] = [_t['others'][k] for k in _keep]
+if '<!-- PIN-seikou -->' in ja:
+    for _t in T.values():
+        _t['pins'] = [v for i, v in enumerate(_t['pins']) if i != 8]
+MACHI_L = {'ja': '▶ みんなの一歩の街（今日やったことを選んで送る）</a>', 'en': '▶ Town of everyone’s steps (pick what you did today)</a>', 'zh': '▶ 大家的一步小镇（选一选今天做了什么）</a>', 'ko': '▶ 모두의 한 걸음 마을 (오늘 한 일을 골라 보내기)</a>', 'es': '▶ El pueblo de los pasos de todos (elige lo que hiciste hoy)</a>', 'pt': '▶ A cidade dos passos de todos (escolha o que fez hoje)</a>', 'fr': '▶ La ville des pas de chacun (choisissez ce que vous avez fait)</a>', 'hi': '▶ सबके कदमों का शहर (आज आपने क्या किया, चुनें)</a>'}
 for code, tag, label, path in LANGS[1:]:
     t = T[code]
     s = ja
@@ -224,7 +243,7 @@ for code, tag, label, path in LANGS[1:]:
     body = body.replace(JA['quiz'], t['quiz'], 1)
     body = re.sub(r'<title id="maptitle">[\s\S]*?</title>', f'<title id="maptitle">{t["map"]}</title>', body, count=1)
     pins = list(re.finditer(r'(<rect x="\d+" y="\d+" width="(\d+)" height="\d+"/>)<text ([^>]*)>([^<]*)</text>', body))
-    assert len(pins) == len(t['pins']) == 11, len(pins)
+    assert len(pins) == len(t['pins']) == 10, len(pins)
     out, last = [], 0
     for m, lab in zip(pins, t['pins']):
         attrs = m.group(3)
@@ -238,6 +257,10 @@ for code, tag, label, path in LANGS[1:]:
                   lambda m: f'{m.group(1)}{t["name"]} ・ {t["updated"]} ・ <a href="privacy.html" hreflang="ja">{t["privacy"]}</a> ・ <a href="menseki.html" hreflang="ja">{t["disclaimer"]}</a>', body, count=1)
     assert t['updated'] in body
     body = body.replace(JA['visits'], t['visits'], 1)
+    assert MACHI_L['ja'] in body
+    body = body.replace(MACHI_L['ja'], MACHI_L[code], 1)
+    assert CHECKS3['ja'] in body
+    body = body.replace(CHECKS3['ja'], CHECKS3[code], 1)
     ob = body.split('<!-- OTHERS -->', 1)[1].split('<!-- /OTHERS -->', 1)[0]
     nb = ob.replace(f'>{JA["others"][0]}</h2>', f'>{t["others"][0]}</h2>', 1)
     NG = 5  # pillar groups (h3)

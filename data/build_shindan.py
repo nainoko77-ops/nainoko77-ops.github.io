@@ -10,7 +10,7 @@ site = sys.argv[1]
 idx = open(os.path.join(site, 'index.html'), encoding='utf-8').read()
 style = re.search(r'<style>([\s\S]*?)</style>', idx).group(1)
 sprite = re.search(r'<svg width="0" height="0"[\s\S]*?</svg>', idx).group(0)
-GA = re.search(r'<!-- Google tag \(gtag\.js\) -->[\s\S]*?</script>\s*<script>[\s\S]*?</script>\n', idx)
+GA = re.search(r'', idx)
 GA = GA.group(0) if GA else ''
 CHECKED = '2026年12月13日'
 
@@ -105,7 +105,7 @@ LIST = ''.join(f'<li><b>{esc(d["name"])}</b>：{esc(d["fit"])} <a href="{d["page
 QLIST = ''.join(f'<li>{esc(t)}（{"／".join(esc(l) for l, _, _ in o)}）</li>' for t, o in Q)
 
 FAQ = [
- ('答えはどこかに送られますか？', '送られません。答えはこのページの中だけで使い、保存もしません。ページを閉じると消えます。どの方向が出たかと、結果のリンクが押されたかの数だけ、アクセス解析で数えます。このサイト全体の閲覧数の数え方は「このサイトについて」にあります。'),
+ ('答えはどこかに送られますか？', '送られません。答えはこのページの中だけで使い、保存もしません。ページを閉じると消えます。どの方向が出たかは、数えていません。このサイト全体の閲覧数の数え方は「このサイトについて」にあります。'),
  ('診断の結果どおりにすれば、稼げますか？', 'いいえ。この診断は、向いていそうな方向の目安です。向いているかどうかも、収入も約束するものではありません。まず小さく試して、自分に合うか確かめてください。'),
  ('結果のリンクはどこに飛びますか？', 'このサイトの中のページだけです。外のサービスや商品をすすめることはしません。'),
 ]
@@ -165,7 +165,7 @@ function link(h,x,c){var a=el('a',c,x);a.href=h;return a}
 function focusTop(){if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();var h=box.querySelector('h2,.sd-q');if(h){h.setAttribute('tabindex','-1');h.focus({preventScroll:true})}box.scrollIntoView({block:'start'})}
 function start(){box.innerHTML='';var p=el('p','sd-q','10の質問に、いちばん近いものを押して答えてください。1分ほどで終わります。');box.appendChild(p);
  var b=el('button','sd-start','診断をはじめる');b.type='button';b.onclick=function(){ans=[];cur=0;ask()};box.appendChild(b);
- box.appendChild(el('p','sd-safe','答えはこのページの中だけで使います。どこにも送らず、保存もしません。数えるのは、どの方向が出たかと、結果のリンクが押された数だけです（アクセス解析）。'))}
+ box.appendChild(el('p','sd-safe','答えはこのページの中だけで使います。どこにも送らず、保存もしません。どの方向が出たかも、数えていません。'))}
 function ask(){var q=DATA.q[cur];box.innerHTML='';
  var bar=el('div','sd-bar');var i=el('i');i.style.width=(cur/DATA.q.length*100)+'%';bar.appendChild(i);box.appendChild(bar);
  box.appendChild(el('p','sd-count','質問 '+(cur+1)+' / '+DATA.q.length));
@@ -177,7 +177,6 @@ function show(){var sc={},why={};DATA.d.forEach(function(d){sc[d.id]=0;why[d.id]
  ans.forEach(function(k,qi){var o=DATA.q[qi].o[k];for(var id in o.p){sc[id]+=o.p[id];if(o.p[id]>0&&o.w&&why[id].indexOf(o.w)<0)why[id].push(o.w)}});
  var order=DATA.d.map(function(d,i){return [d,i]}).sort(function(a,b){return sc[b[0].id]-sc[a[0].id]||a[1]-b[1]}).map(function(x){return x[0]});
  var top=order.filter(function(d){return sc[d.id]>0}).slice(0,3);if(top.length<2)top=order.slice(0,2);
- if(window.gtag)gtag('event','shindan_result',{direction:top[0].id});
  box.innerHTML='';var r=el('div','sd-res');
  r.appendChild(el('h2',null,'あなたに向いていそうな方向'));
  r.appendChild(el('p','sd-warn','これは目安です。向いているかどうかも、収入も約束するものではありません。気になったものを、小さく試して確かめてください。'));
@@ -237,7 +236,7 @@ page = f'''<!DOCTYPE html>
 <p class="point">好きなことや苦手なことから、このサイトで紹介している方向に近いものを選ぶ、かんたんな目安です。</p>
 <ul>
 <li>答えは、このページの中だけで点数にします。どこにも送らず、保存もせず、アドレスにも残しません。ページを閉じると消えます。</li>
-<li>このサイト全体の閲覧数は数えています（くわしくは<a href="annai.html#about">このサイトについて</a>）。診断の答えそのものは送りません。数えるのは、どの方向が出たかと、結果のリンクが押された数だけです（アクセス解析）。</li>
+<li>このサイト全体の閲覧数は数えています（くわしくは<a href="annai.html#about">このサイトについて</a>）。診断の答えそのものは送りません。どの方向が出たかも、数えていません。</li>
 <li>結果のボタンは、このサイトの中のページにだけつながります。外のサービスや商品はすすめません。</li>
 <li>向いているかどうかも、収入も約束しません。数字は出していません。</li>
 <li>質問：<ol>{QLIST}</ol></li>

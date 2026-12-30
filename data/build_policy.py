@@ -1,6 +1,7 @@
 """Build privacy.html (プライバシーについて) and menseki.html (注意書き・免責).
 Uses kangae.html as the look template. No personal name or contact of the operator.
 Run: python3 -I data/build_policy.py ."""
+raise SystemExit('privacy.html is hand-edited (analytics removed 2026-12-30). Do not rebuild.')
 import os, re, sys, runpy
 site = sys.argv[1] if len(sys.argv) > 1 else '.'
 here = os.path.dirname(os.path.abspath(__file__))

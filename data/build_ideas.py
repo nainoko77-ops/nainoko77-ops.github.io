@@ -85,7 +85,7 @@ ld = json.dumps([
  {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":t}} for q, t in QA]}
 ], ensure_ascii=False).replace('</', '<\\/')
 faq = ''.join(f'<div class="item faq"><h3>{html.escape(q)}</h3><p>{html.escape(t)}</p></div>' for q, t in QA)
-GA = re.search(r'<!-- Google tag \(gtag\.js\) -->[\s\S]*?</script>\s*<script>[\s\S]*?</script>\n', idx)
+GA = re.search(r'', idx)
 GA = GA.group(0) if GA else ''
 page = f'''<!DOCTYPE html>
 <html lang="ja">

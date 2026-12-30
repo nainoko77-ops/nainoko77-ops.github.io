@@ -9,7 +9,7 @@ site = sys.argv[1]
 idx = open(os.path.join(site, 'index.html'), encoding='utf-8').read()
 style = re.search(r'<style>([\s\S]*?)</style>', idx).group(1)
 sprite = re.search(r'<svg width="0" height="0"[\s\S]*?</svg>', idx).group(0)
-GA = re.search(r'<!-- Google tag \(gtag\.js\) -->[\s\S]*?</script>\s*<script>[\s\S]*?</script>\n', idx)
+GA = re.search(r'', idx)
 GA = GA.group(0) if GA else ''
 CHECKED = '2026年12月15日'
 def a(u, t): return f'<a href="{u}" target="_blank" rel="noopener">{t}</a>'
