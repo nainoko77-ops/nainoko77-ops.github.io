@@ -464,6 +464,7 @@ details.ask[open]>summary::before{transform:rotate(90deg)}
 {
 requestAnimationFrame(()=>requestAnimationFrame(()=>{for(const i of document.querySelectorAll('.bar i'))i.style.height=i.dataset.h+'%'}));
 const ck=document.getElementById('check'),vd=document.getElementById('verdict'),mt=[...document.querySelectorAll('#meter i')];
+if(ck){
 const upd=()=>{const n=ck.querySelectorAll('input:checked').length;
 mt.forEach((c,i)=>c.classList.toggle('on',i<n));
 vd.className='verdict'+(n?' r':'');
@@ -471,6 +472,7 @@ vd.innerHTML=n===0?'<span class="c">0</span>当てはまるものはまだあり
 ck.addEventListener('change',upd);
 document.getElementById('reset').addEventListener('click',()=>{for(const i of ck.querySelectorAll('input'))i.checked=false;upd()});
 upd();
+}
 }
 </script>
 <!-- simple -->
